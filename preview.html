@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Love Note - LoveNote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">💌</span>
+                        <span>LoveNote</span>
+                    </a>
+                    <nav class="nav-links">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="create.html" class="nav-link">Create Note</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Preview Page -->
+        <section class="preview-page">
+            <div class="container">
+                <div class="preview-container">
+                    <!-- Loading State -->
+                    <div class="loading" id="loadingState">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <!-- Error State -->
+                    <div class="hidden" id="errorState">
+                        <div class="create-card">
+                            <div class="create-header">
+                                <h1>😢</h1>
+                                <h2>Message Not Found</h2>
+                                <p>This message may have been removed or the link is invalid.</p>
+                                <a href="index.html" class="btn btn-primary mt-4">
+                                    <span>🏠</span>
+                                    Go Home
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Card -->
+                    <div class="hidden" id="messageCard">
+                        <div class="message-card" id="messageCardInner">
+                            <div class="message-header">
+                                <span class="message-occasion" id="messageOccasion"></span>
+                                <h1 class="message-recipient" id="messageRecipient"></h1>
+                            </div>
+                            <div class="message-body">
+                                <p class="message-text" id="messageText"></p>
+                                <p class="message-sender">
+                                    From: <strong id="messageSender"></strong>
+                                </p>
+                                <p class="message-date" id="messageDate"></p>
+                            </div>
+                            <div class="message-footer">
+                                <button class="btn btn-primary" id="copyLinkBtn">
+                                    <span>📋</span>
+                                    Copy Link
+                                </button>
+                                <button class="btn btn-secondary" id="shareWhatsAppBtn">
+                                    <span>💬</span>
+                                    WhatsApp
+                                </button>
+                                <button class="btn btn-secondary" id="shareFacebookBtn">
+                                    <span>📘</span>
+                                    Facebook
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="text-center mt-4">
+                            <a href="create.html" class="btn btn-ghost">
+                                <span>➕</span>
+                                Create Your Own Note
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>Made with ❤️ for celebrating love and appreciation</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Copy Success Toast -->
+    <div id="toast" class="hidden">
+        <span>✅ Link copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+// Initialize floating hearts
+        document.addEventListener('DOMContentLoaded', async function() {
+            createFloatingHearts(8);
+            
+            // Load message from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+
+            if (!id) {
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('errorState').classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/messages/${id}`);
+
+                if (!res.ok) throw new Error("Not found");
+
+                const message = await res.json();
+
+                // Store message data for sharing functions
+                window.currentMessage = message;
+
+                document.getElementById('messageOccasion').textContent = message.occasion;
+                document.getElementById('messageRecipient').textContent = message.recipient;
+                document.getElementById('messageText').textContent = message.message;
+                document.getElementById('messageSender').textContent = message.sender;
+                document.getElementById('messageDate').textContent = message.date;
+
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('messageCard').classList.remove('hidden');
+
+
+            } catch (err) {
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('errorState').classList.remove('hidden');
+            }
+        });
+
+        // Copy link button
+        document.getElementById('copyLinkBtn').addEventListener('click', function() {
+            const url = window.location.href;
+            copyToClipboard(url);
+            showToast('Link copied to clipboard!');
+        });
+
+        // Share to WhatsApp
+        document.getElementById('shareWhatsAppBtn').addEventListener('click', function() {
+            const message = getMessageData();
+            if (message) {
+                const text = `💌 You've received a LoveNote!\n\nFrom: ${message.sender}\n\nCheck it out: ${window.location.href}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            }
+        });
+
+        // Share to Facebook
+        document.getElementById('shareFacebookBtn').addEventListener('click', function() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        });
+    </script>
+</body>
+</html>

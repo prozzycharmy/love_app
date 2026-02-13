@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Love Note - LoveNote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">💌</span>
+                        <span>LoveNote</span>
+                    </a>
+                    <nav class="nav-links">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="create.html" class="nav-link">Create Note</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Create Page -->
+        <section class="create-page">
+            <div class="container">
+                <div class="create-container">
+                    <div class="create-card">
+                        <div class="create-header">
+                            <h1>Create a Love Note</h1>
+                            <p>Write a heartfelt message for your loved one</p>
+                        </div>
+
+                        <!-- Alert Container -->
+                        <div id="alertContainer"></div>
+
+                        <!-- Message Form -->
+                        <form id="messageForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="senderName">
+                                        Your Name <span>*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="senderName" 
+                                        class="form-input" 
+                                        placeholder="Enter your name"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="recipientName">
+                                        Recipient's Name <span>*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="recipientName" 
+                                        class="form-input" 
+                                        placeholder="Enter recipient's name"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="occasion">
+                                        Occasion <span>*</span>
+                                    </label>
+                                    <select id="occasion" class="form-select" required>
+                                        <option value="">Select an occasion</option>
+                                        <option value="valentine">Valentine's Day</option>
+                                        <option value="newyear">New Year</option>
+                                        <option value="easter">Easter</option>
+                                        <option value="christmas">Christmas</option>
+                                        <option value="birthday">Birthday</option>
+                                        <option value="anniversary">Anniversary</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="theme">
+                                        Theme <span>*</span>
+                                    </label>
+                                    <select id="theme" class="form-select" required>
+                                        <option value="">Select a theme</option>
+                                        <option value="romantic">Romantic 💕</option>
+                                        <option value="friendly">Friendly 😊</option>
+                                        <option value="family">Family 👨‍👩‍👧</option>
+                                        <option value="elegant">Elegant ✨</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="message">
+                                    Your Message <span>*</span>
+                                </label>
+                                <textarea 
+                                    id="message" 
+                                    class="form-textarea" 
+                                    placeholder="Write your heartfelt message here..."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="previewBtn">
+                                    <span>👁️</span>
+                                    Preview
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <span>💝</span>
+                                    Generate Link
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>Made with ❤️ for celebrating love and appreciation</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closePreview">&times;</button>
+            <div id="previewContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize floating hearts
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingHearts(10);
+            
+            // Check for occasion parameter in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const occasion = urlParams.get('occasion');
+            if (occasion) {
+                document.getElementById('occasion').value = occasion;
+            }
+        });
+
+        // Preview button handler
+        document.getElementById('previewBtn').addEventListener('click', function() {
+            const form = document.getElementById('messageForm');
+            if (form.checkValidity()) {
+                showPreview();
+            } else {
+                form.reportValidity();
+            }
+        });
+
+        // Form submit handler
+        document.getElementById('messageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitForm();
+        });
+
+        // Close preview modal
+        document.getElementById('closePreview').addEventListener('click', function() {
+            document.getElementById('previewModal').classList.add('hidden');
+        });
+
+        document.querySelector('.modal-overlay').addEventListener('click', function() {
+            document.getElementById('previewModal').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

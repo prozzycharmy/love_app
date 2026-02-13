@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoveNote - Celebrate Your Loved Ones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">💌</span>
+                        <span>LoveNote</span>
+                    </a>
+                    <nav class="nav-links">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="create.html" class="nav-link">Create Note</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Celebrate Your Loved Ones with a <span>Heartfelt Message</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Create beautiful, personalized appreciation notes for your friends, family, and loved ones. 
+                        Perfect for any special occasion.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="create.html" class="btn btn-primary btn-lg">
+                            <span>💝</span>
+                            Create a Love Note
+                        </a>
+                        <a href="#occasions" class="btn btn-secondary btn-lg">
+                            <span>✨</span>
+                            Explore Occasions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Occasions Section -->
+        <section class="occasions-section" id="occasions">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Perfect for Every Occasion</h2>
+                    <p>Choose a special occasion to celebrate</p>
+                </div>
+                <div class="occasions-grid">
+                    <a href="create.html?occasion=valentine" class="occasion-card">
+                        <span class="occasion-icon">💕</span>
+                        <h3>Valentine's Day</h3>
+                        <p>Express your love</p>
+                    </a>
+                    <a href="create.html?occasion=newyear" class="occasion-card">
+                        <span class="occasion-icon">🎆</span>
+                        <h3>New Year</h3>
+                        <p>Start fresh together</p>
+                    </a>
+                    <a href="create.html?occasion=easter" class="occasion-card">
+                        <span class="occasion-icon">🐰</span>
+                        <h3>Easter</h3>
+                        <p>Springtime joy</p>
+                    </a>
+                    <a href="create.html?occasion=christmas" class="occasion-card">
+                        <span class="occasion-icon">🎄</span>
+                        <h3>Christmas</h3>
+                        <p>Holiday warmth</p>
+                    </a>
+                    <a href="create.html?occasion=birthday" class="occasion-card">
+                        <span class="occasion-icon">🎂</span>
+                        <h3>Birthday</h3>
+                        <p>Celebrate their day</p>
+                    </a>
+                    <a href="create.html?occasion=anniversary" class="occasion-card">
+                        <span class="occasion-icon">💍</span>
+                        <h3>Anniversary</h3>
+                        <p>Cherish your journey</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="occasions-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>Create and share your love note in 3 simple steps</p>
+                </div>
+                <div class="occasions-grid">
+                    <div class="occasion-card">
+                        <span class="occasion-icon">✍️</span>
+                        <h3>Write Your Message</h3>
+                        <p>Craft a heartfelt message for your special person</p>
+                    </div>
+                    <div class="occasion-card">
+                        <span class="occasion-icon">🔗</span>
+                        <h3>Generate Link</h3>
+                        <p>Get a unique link to share your note</p>
+                    </div>
+                    <div class="occasion-card">
+                        <span class="occasion-icon">💌</span>
+                        <h3>Share & Celebrate</h3>
+                        <p>Send the link and make their day special</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>Made with ❤️ for celebrating love and appreciation</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize floating hearts on home page
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingHearts(15);
+        });
+    </script>
+</body>
+</html>
